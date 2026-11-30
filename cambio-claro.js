@@ -49,10 +49,9 @@ document.querySelectorAll('.cc-tiers article a').forEach(link => {
     const tier = link.closest('article');
     const amount = tier.querySelector('strong')?.textContent.trim() || 'valor livre';
     const label = tier.querySelector('span')?.textContent.trim() || 'apoio';
-    if (label === 'Parceiro') document.querySelector('#pix-apoio')?.scrollIntoView({behavior:'smooth'});
-    else document.querySelector('#cc-interest-form')?.scrollIntoView({behavior:'smooth'});
+    document.querySelector('#pix-apoio')?.scrollIntoView({behavior:'smooth'});
     const note = document.createElement('p');
-    note.textContent = label === 'Parceiro' ? `Confira o Pix abaixo e apoie no valor de ${amount}.` : `Preencha seus dados para entrar na lista referente ao plano ${label}.`;
+    note.textContent = `Confira o Pix abaixo e apoie no valor de ${amount}. Depois, envie a confirmação pelo e-mail indicado.`;
     note.className = 'cc-action-feedback';
     document.querySelector('.cc-cta')?.prepend(note);
     setTimeout(() => note.remove(), 5000);
