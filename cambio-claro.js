@@ -52,3 +52,8 @@ document.querySelectorAll('.cc-tiers article a').forEach(link => {
     window.location.href = `mailto:brenoaugustoalves@gmail.com?subject=${subject}&body=${body}`;
   });
 });
+const legacySponsor = document.querySelector('.cc-cta .cc-dark[href^="mailto:"]');
+if (legacySponsor) {
+  legacySponsor.href = '#pix-apoio';
+  legacySponsor.textContent = 'Apoiar via Pix ↗';
+}
