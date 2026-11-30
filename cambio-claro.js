@@ -49,9 +49,13 @@ document.querySelectorAll('.cc-tiers article a').forEach(link => {
     const tier = link.closest('article');
     const amount = tier.querySelector('strong')?.textContent.trim() || 'valor livre';
     const label = tier.querySelector('span')?.textContent.trim() || 'apoio';
-    const subject = encodeURIComponent(`Confirmação de apoio · Câmbio Claro · ${label}`);
-    const body = encodeURIComponent(`Olá, Breno.\n\nFiz um Pix de apoio no valor de ${amount}.\nNome:\nE-mail:\nData e horário:\nID da transação ou comprovante:\n\nEstou ciente de que o Pix é uma contribuição voluntária e não substitui compras na Google Play.`);
-    window.location.href = `mailto:brenoaugustoalves@gmail.com?subject=${subject}&body=${body}`;
+    if (label === 'Parceiro') document.querySelector('#pix-apoio')?.scrollIntoView({behavior:'smooth'});
+    else document.querySelector('#cc-interest-form')?.scrollIntoView({behavior:'smooth'});
+    const note = document.createElement('p');
+    note.textContent = label === 'Parceiro' ? `Confira o Pix abaixo e apoie no valor de ${amount}.` : `Preencha seus dados para entrar na lista referente ao plano ${label}.`;
+    note.className = 'cc-action-feedback';
+    document.querySelector('.cc-cta')?.prepend(note);
+    setTimeout(() => note.remove(), 5000);
   });
 });
 const legacySponsor = document.querySelector('.cc-cta .cc-dark[href^="mailto:"]');
