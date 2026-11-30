@@ -58,6 +58,13 @@ document.querySelectorAll('.cc-tiers article a').forEach(link => {
     setTimeout(() => note.remove(), 5000);
   });
 });
+document.querySelectorAll('.cc-plans a').forEach(link => {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    document.querySelector('#cc-interest-form')?.scrollIntoView({behavior:'smooth'});
+    document.querySelector('#cc-name')?.focus();
+  });
+});
 const legacySponsor = document.querySelector('.cc-cta .cc-dark[href^="mailto:"]');
 if (legacySponsor) {
   legacySponsor.href = '#pix-apoio';
