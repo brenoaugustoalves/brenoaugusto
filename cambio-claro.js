@@ -41,3 +41,14 @@ if (pixKey && copyPix && pixKey.textContent.trim() !== 'CHAVE A CONFIGURAR') {
     setTimeout(() => { copyPix.textContent = 'Copiar chave Pix'; }, 1800);
   });
 }
+document.querySelectorAll('.cc-tiers article a').forEach(link => {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    const tier = link.closest('article');
+    const amount = tier.querySelector('strong')?.textContent.trim() || 'valor livre';
+    const label = tier.querySelector('span')?.textContent.trim() || 'apoio';
+    const subject = encodeURIComponent(`Confirmação de apoio · Câmbio Claro · ${label}`);
+    const body = encodeURIComponent(`Olá, Breno.\n\nFiz um Pix de apoio no valor de ${amount}.\nNome:\nE-mail:\nData e horário:\nID da transação ou comprovante:\n\nEstou ciente de que o Pix é uma contribuição voluntária e não substitui compras na Google Play.`);
+    window.location.href = `mailto:brenoaugustoalves@gmail.com?subject=${subject}&body=${body}`;
+  });
+});
