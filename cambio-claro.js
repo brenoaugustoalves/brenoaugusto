@@ -27,9 +27,11 @@ ccMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () =
 const interestForm = document.getElementById('cc-interest-form');
 interestForm.addEventListener('submit', event => {
   event.preventDefault();
-  const name = encodeURIComponent(document.getElementById('cc-name').value.trim());
-  const email = encodeURIComponent(document.getElementById('cc-email').value.trim());
-  window.location.href = `mailto:brenoaugustoalves@gmail.com?subject=Lista%20de%20espera%20C%C3%A2mbio%20Claro&body=Nome:%20${name}%0AE-mail:%20${email}`;
+  const name = document.getElementById('cc-name').value.trim();
+  const email = document.getElementById('cc-email').value.trim();
+  fetch('/api/lista-espera', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({name, email}) })
+    .then(response => response.ok ? alert('Cadastro recebido. Você entrou na lista de espera.') : response.json().then(data => { throw new Error(data.error || 'Falha ao registrar'); }))
+    .catch(error => alert(error.message));
 });
 const pixKey = document.getElementById('cc-pix-key');
 const copyPix = document.getElementById('cc-copy-pix');
