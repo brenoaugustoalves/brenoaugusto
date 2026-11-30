@@ -31,3 +31,13 @@ interestForm.addEventListener('submit', event => {
   const email = encodeURIComponent(document.getElementById('cc-email').value.trim());
   window.location.href = `mailto:brenoaugustoalves@gmail.com?subject=Lista%20de%20espera%20C%C3%A2mbio%20Claro&body=Nome:%20${name}%0AE-mail:%20${email}`;
 });
+const pixKey = document.getElementById('cc-pix-key');
+const copyPix = document.getElementById('cc-copy-pix');
+if (pixKey && copyPix && pixKey.textContent.trim() !== 'CHAVE A CONFIGURAR') {
+  copyPix.disabled = false;
+  copyPix.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(pixKey.textContent.trim());
+    copyPix.textContent = 'Chave copiada';
+    setTimeout(() => { copyPix.textContent = 'Copiar chave Pix'; }, 1800);
+  });
+}
