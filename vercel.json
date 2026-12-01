@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/cambio-claro", "destination": "/cambio-claro.html" },
+    { "source": "/cambio-claro/", "destination": "/cambio-claro.html" }
+  ]
+}
