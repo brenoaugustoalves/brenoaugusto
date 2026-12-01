@@ -9,6 +9,9 @@ const updateCcTheme = () => {
 updateCcTheme();
 ccTheme.addEventListener('click', () => {
   document.body.classList.toggle('cc-light');
+  ccTheme.classList.remove('cc-theme-flash');
+  void ccTheme.offsetWidth;
+  ccTheme.classList.add('cc-theme-flash');
   localStorage.setItem('cambio-claro-theme', document.body.classList.contains('cc-light') ? 'light' : 'dark');
   updateCcTheme();
 });
