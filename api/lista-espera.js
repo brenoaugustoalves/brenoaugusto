@@ -1,10 +1,24 @@
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Método não permitido' });
-  const { name, email } = req.body || {};
-  if (!name || !/^\S+@\S+\.\S+$/.test(email || '')) return res.status(400).json({ error: 'Nome e e-mail válidos são obrigatórios' });
-  const message = `Novo cadastro na lista de espera\n\nNome: ${String(name).slice(0,120)}\nE-mail: ${String(email).slice(0,160)}`;
+  const { name = '', email = '', consent = false, website = '' } = req.body || {};
+  if (website) return res.status(200).json({ ok: true });
+  if (!/^\S+@\S+\.\S+$/.test(String(email).trim())) return res.status(400).json({ error: 'Digite um e-mail válido' });
+  if (!consent) return res.status(400).json({ error: 'Confirme que deseja receber novidades do projeto' });
+  const safeName = String(name).trim().slice(0, 120) || 'Não informado';
+  const safeEmail = String(email).trim().slice(0, 160);
+  const message = `Novo cadastro na lista de espera\n\nNome: ${safeName}\nE-mail: ${safeEmail}`;
   if (!process.env.RESEND_API_KEY || !process.env.SUPPORT_EMAIL) return res.status(503).json({ error: 'Canal de confirmação ainda não configurado' });
-  const response = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: process.env.RESEND_FROM || 'Câmbio Claro <onboarding@resend.dev>', to: [process.env.SUPPORT_EMAIL], subject: 'Novo cadastro · lista de espera Câmbio Claro', text: message }) });
-  if (!response.ok) return res.status(502).json({ error: 'Não foi possível registrar agora' });
+  const from = process.env.RESEND_FROM || 'Câmbio Claro <onboarding@resend.dev>';
+  const headers = { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' };
+  const notification = fetch('https://api.resend.com/emails', { method: 'POST', headers, body: JSON.stringify({ from, to: [process.env.SUPPORT_EMAIL], subject: 'Novo cadastro · lista de espera Câmbio Claro', text: message }) });
+  const confirmation = fetch('https://api.resend.com/emails', { method: 'POST', headers, body: JSON.stringify({ from, to: [safeEmail], subject: 'Você está na lista do Câmbio Claro', text: `Olá, ${safeName}!\n\nSeu interesse no Câmbio Claro foi registrado. Avisaremos quando o app estiver disponível e enviaremos novidades importantes do desenvolvimento.\n\nOs primeiros inscritos poderão testar a versão inicial e enviar sugestões antes do lançamento oficial.\n\nSem spam. Se mudar de ideia, basta responder este e-mail pedindo para sair da lista.\n\nCâmbio Claro\nFontes identificadas, sem achismo.` }) });
+  let notificationResponse;
+  let confirmationResponse;
+  try {
+    [notificationResponse, confirmationResponse] = await Promise.all([notification, confirmation]);
+  } catch {
+    return res.status(502).json({ error: 'Não foi possível registrar agora' });
+  }
+  if (!notificationResponse.ok || !confirmationResponse.ok) return res.status(502).json({ error: 'Não foi possível registrar agora' });
   return res.status(200).json({ ok: true });
 }

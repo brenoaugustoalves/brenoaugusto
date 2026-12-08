@@ -28,13 +28,52 @@ ccMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () =
   ccMenuButton.setAttribute('aria-expanded', 'false');
 }));
 const interestForm = document.getElementById('cc-interest-form');
-interestForm.addEventListener('submit', event => {
+const nameField = document.getElementById('cc-name');
+nameField.required = false;
+nameField.previousElementSibling.textContent = 'Nome (opcional)';
+const interestStatus = document.createElement('p');
+interestStatus.className = 'cc-form-status';
+interestStatus.setAttribute('role', 'status');
+interestStatus.setAttribute('aria-live', 'polite');
+interestForm.appendChild(interestStatus);
+const consent = document.createElement('label');
+consent.className = 'cc-consent';
+consent.innerHTML = '<input id="cc-consent" name="consent" type="checkbox" required><span>Quero receber o aviso de lançamento e novidades do Câmbio Claro. Posso sair da lista quando quiser.</span>';
+const emailField = document.getElementById('cc-email');
+emailField.insertAdjacentElement('afterend', consent);
+const privacyNote = document.createElement('small');
+privacyNote.innerHTML = 'Você receberá uma confirmação por e-mail. Consulte a <a href="privacidade.html">política de privacidade</a>.';
+const legacyNote = interestForm.querySelector('small');
+if (legacyNote) legacyNote.remove();
+interestForm.appendChild(privacyNote);
+const ctaTitle = document.querySelector('.cc-cta h2');
+const ctaIntro = document.querySelector('.cc-cta > p:not(.cc-kicker)');
+if (ctaTitle) ctaTitle.textContent = 'Ajude a colocar mais clareza no mercado.';
+if (ctaIntro) ctaIntro.textContent = 'Seu apoio financia APIs, testes e o lançamento do Câmbio Claro. Quer acompanhar o projeto antes da estreia? Entre na lista de espera.';
+interestForm.addEventListener('submit', async event => {
   event.preventDefault();
   const name = document.getElementById('cc-name').value.trim();
-  const email = document.getElementById('cc-email').value.trim();
-  fetch('/api/lista-espera', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({name, email}) })
-    .then(response => response.ok ? alert('Cadastro recebido. Você entrou na lista de espera.') : response.json().then(data => { throw new Error(data.error || 'Falha ao registrar'); }))
-    .catch(error => alert(error.message));
+  const email = emailField.value.trim();
+  if (!document.getElementById('cc-consent').checked) return;
+  const button = interestForm.querySelector('button[type="submit"]');
+  button.disabled = true;
+  button.textContent = 'Registrando…';
+  interestStatus.className = 'cc-form-status';
+  interestStatus.textContent = '';
+  try {
+    const response = await fetch('/api/lista-espera', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({name, email, consent: true, website: ''}) });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || 'Não foi possível registrar agora. Tente novamente.');
+    interestStatus.className = 'cc-form-status is-success';
+    interestStatus.textContent = 'Pronto! Você entrou na lista. Enviamos uma confirmação para o seu e-mail.';
+    interestForm.reset();
+  } catch (error) {
+    interestStatus.className = 'cc-form-status is-error';
+    interestStatus.textContent = error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Quero acompanhar o lançamento ↗';
+  }
 });
 const pixKey = document.getElementById('cc-pix-key');
 const copyPix = document.getElementById('cc-copy-pix');
