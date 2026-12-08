@@ -27,4 +27,7 @@ body.cc-light{background:#f5f8f7;color:#10252b}body.cc-light .cc-nav{background:
 .cc-pix-support{margin:0 auto 40px;padding-top:120px;padding-bottom:120px;border-top:1px solid var(--line)}
 .cc-pix-card{background:var(--surface);border:1px solid var(--line);box-shadow:0 14px 32px color-mix(in srgb,var(--text) 8%,transparent)}
 @media(max-width:820px){.cc-support-section{padding-top:64px;padding-bottom:64px}.cc-pix-support{margin:0 20px 30px;padding:64px 0;border-top:1px solid var(--line)}}
+/* Never tint the outer support sections; only the cards carry the surface color. */
+.cc-support-section,.cc-pix-support{background:transparent!important;background-image:none!important;border-radius:0!important;box-shadow:none!important}
+.cc-support-section:before,.cc-pix-support:before{display:none!important}
 
