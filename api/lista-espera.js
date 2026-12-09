@@ -22,7 +22,7 @@ export default async function handler(req, res) {
   if (!contactResponse.ok) {
     const details = await contactResponse.text().catch(() => '');
     console.error('Resend contact error:', details);
-    return res.status(502).json({ error: 'Não foi possível registrar seu e-mail agora', details: details.slice(0, 240) });
+    return res.status(502).json({ error: 'A lista de espera está temporariamente indisponível. Tente novamente mais tarde.' });
   }
   await Promise.allSettled([notification, confirmation]);
   return res.status(200).json({ ok: true });
