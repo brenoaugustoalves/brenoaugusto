@@ -65,7 +65,7 @@ interestForm.addEventListener('submit', async event => {
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || 'Não foi possível registrar agora. Tente novamente.');
     interestStatus.className = 'cc-form-status is-success';
-    interestStatus.textContent = 'Pronto! Você entrou na lista. Enviamos uma confirmação para o seu e-mail.';
+    interestStatus.textContent = 'Pronto! Seu e-mail foi registrado. Você receberá avisos do Câmbio Claro quando houver novidades.';
     interestForm.reset();
   } catch (error) {
     interestStatus.className = 'cc-form-status is-error';
