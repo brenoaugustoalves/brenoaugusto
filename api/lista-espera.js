@@ -15,7 +15,7 @@ export default async function handler(req, res) {
   const confirmation = fetch('https://api.resend.com/emails', { method: 'POST', headers, body: JSON.stringify({ from, to: [safeEmail], subject: 'Você está na lista do Câmbio Claro', text: `Olá, ${safeName}!\n\nSeu interesse no Câmbio Claro foi registrado. Avisaremos quando o app estiver disponível e enviaremos novidades importantes do desenvolvimento.\n\nOs primeiros inscritos poderão testar a versão inicial e enviar sugestões antes do lançamento oficial.\n\nSem spam. Se mudar de ideia, basta responder este e-mail pedindo para sair da lista.\n\nCâmbio Claro\nFontes identificadas, sem achismo.` }) });
   let contactResponse;
   try {
-    [contactResponse] = await Promise.all([contact, notification, confirmation]);
+    contactResponse = await contact;
   } catch {
     return res.status(502).json({ error: 'Não foi possível registrar agora' });
   }
@@ -24,5 +24,6 @@ export default async function handler(req, res) {
     console.error('Resend contact error:', details);
     return res.status(502).json({ error: 'Não foi possível registrar seu e-mail agora', details: details.slice(0, 240) });
   }
+  await Promise.allSettled([notification, confirmation]);
   return res.status(200).json({ ok: true });
 }
