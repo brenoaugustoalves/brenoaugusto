@@ -19,6 +19,10 @@ export default async function handler(req, res) {
   } catch {
     return res.status(502).json({ error: 'Não foi possível registrar agora' });
   }
-  if (!contactResponse.ok) return res.status(502).json({ error: 'Não foi possível registrar seu e-mail agora' });
+  if (!contactResponse.ok) {
+    const details = await contactResponse.text().catch(() => '');
+    console.error('Resend contact error:', details);
+    return res.status(502).json({ error: 'Não foi possível registrar seu e-mail agora', details: details.slice(0, 240) });
+  }
   return res.status(200).json({ ok: true });
 }
