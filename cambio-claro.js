@@ -111,3 +111,32 @@ if (legacySponsor) {
   legacySponsor.href = '#pix-apoio';
   legacySponsor.textContent = 'Apoiar via Pix ↗';
 }
+
+// A página pública apresenta o produto, sem chamadas de patrocínio ou apoio financeiro.
+document.querySelector('#apoie')?.remove();
+document.querySelector('#pix-apoio')?.remove();
+document.querySelectorAll('.cc-faq details').forEach(item => {
+  if (item.textContent.includes('apoiar antes do lançamento')) item.remove();
+});
+document.querySelector('.cc-nav-support')?.setAttribute('href', '#recursos');
+const navSupport = document.querySelector('.cc-nav-support');
+if (navSupport) navSupport.textContent = 'Conhecer o app';
+const heroSupport = document.querySelector('.cc-support-hero');
+if (heroSupport) {
+  heroSupport.href = '#cc-lancamento';
+  heroSupport.textContent = 'Acompanhar o lançamento ↗';
+}
+const cta = document.querySelector('.cc-cta');
+if (cta) {
+  cta.id = 'cc-lancamento';
+  const title = cta.querySelector('h2');
+  const intro = cta.querySelector(':scope > p:not(.cc-kicker)');
+  const panelTitle = cta.querySelector('.cc-support-grid h3');
+  const panelText = cta.querySelector('.cc-support-grid > div > p');
+  const action = cta.querySelector('.cc-support-grid > div .cc-dark');
+  if (title) title.textContent = 'Tenha mais clareza para acompanhar o mercado.';
+  if (intro) intro.textContent = 'Receba o aviso quando o Câmbio Claro estiver disponível na Google Play e conheça as próximas novidades do app.';
+  if (panelTitle) panelTitle.textContent = 'Um app feito para explicar o número';
+  if (panelText) panelText.textContent = 'Compare moedas, acompanhe PTAX, consulte gráficos e faça conversões entendendo sempre a origem e o horário de cada informação.';
+  if (action) { action.href = '#recursos'; action.textContent = 'Ver recursos do app ↗'; }
+}
