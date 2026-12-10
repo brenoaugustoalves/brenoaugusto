@@ -138,5 +138,23 @@ if (cta) {
   if (intro) intro.textContent = 'Receba o aviso quando o Câmbio Claro estiver disponível na Google Play e conheça as próximas novidades do app.';
   if (panelTitle) panelTitle.textContent = 'Um app feito para explicar o número';
   if (panelText) panelText.textContent = 'Compare moedas, acompanhe PTAX, consulte gráficos e faça conversões entendendo sempre a origem e o horário de cada informação.';
-  if (action) { action.href = '#recursos'; action.textContent = 'Ver recursos do app ↗'; }
+  if (action) { action.href = '#recursos'; action.textContent = 'Ver o app por dentro ↗'; }
+}
+
+const resourcesSection = document.querySelector('#recursos');
+const resourcesHeading = resourcesSection?.querySelector('.cc-heading');
+if (resourcesSection && resourcesHeading && !resourcesSection.querySelector('.cc-resource-preview')) {
+  resourcesHeading.insertAdjacentHTML('afterend', `
+    <div class="cc-resource-preview" aria-label="Prévia das telas do Câmbio Claro">
+      <div class="cc-resource-preview-copy">
+        <p class="cc-kicker">POR DENTRO DO APP</p>
+        <h3>O cliente vê o dado, a fonte e o contexto.</h3>
+        <p>A experiência foi pensada para deixar cada consulta simples de entender: a cotação aparece com horário, origem e histórico, sem esconder o que está por trás do número.</p>
+        <div class="cc-preview-points"><span><b>01</b> Cotação e variação</span><span><b>02</b> Gráfico por período</span><span><b>03</b> PTAX com histórico</span></div>
+      </div>
+      <div class="cc-resource-preview-shots">
+        <figure class="cc-preview-shot cc-preview-shot-main"><img src="assets/cambio-claro-grafico.jpeg" loading="lazy" alt="Tela do Câmbio Claro com cotação e gráfico do dólar"></figure>
+        <figure class="cc-preview-shot cc-preview-shot-side"><img src="assets/cambio-claro-ptax.png" loading="lazy" alt="Tela do Câmbio Claro com PTAX e histórico"></figure>
+      </div>
+    </div>`);
 }

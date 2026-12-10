@@ -84,3 +84,11 @@ details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointe
 #recursos .cc-feature-grid p{max-width:390px;margin:12px 0 0;font-size:15px;line-height:1.65}
 @media(max-width:820px){#recursos{width:min(100% - 24px,680px);margin-top:16px;padding:64px 22px;border-radius:26px}#recursos .cc-heading h2{font-size:clamp(42px,11vw,68px)}#recursos .cc-feature-grid{grid-template-columns:1fr;margin-top:44px}#recursos .cc-feature-grid article,#recursos .cc-feature-grid article:nth-child(1),#recursos .cc-feature-grid article:nth-child(4){grid-column:auto;min-height:210px}}
 @media(prefers-reduced-motion:reduce){#recursos .cc-feature-grid article{transition:none}}
+
+.cc-resource-preview{display:grid;grid-template-columns:.82fr 1.18fr;gap:48px;align-items:center;margin-top:72px;padding:34px;border:1px solid color-mix(in srgb,var(--text) 24%,var(--line));border-radius:26px;background:color-mix(in srgb,var(--surface) 72%,transparent)}
+.cc-resource-preview-copy h3{max-width:420px;font-size:clamp(28px,4vw,46px);letter-spacing:-.055em}
+.cc-resource-preview-copy>p:not(.cc-kicker){max-width:430px;color:var(--muted);line-height:1.7}
+.cc-preview-points{display:grid;gap:10px;margin-top:26px}.cc-preview-points span{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600}.cc-preview-points b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:11px}
+.cc-resource-preview-shots{position:relative;min-height:390px}.cc-preview-shot{position:absolute;margin:0;overflow:hidden;border:6px solid #02090c;border-radius:28px;background:#02090c;box-shadow:0 22px 50px #0005}.cc-preview-shot img{display:block;width:100%;height:auto}.cc-preview-shot-main{left:4%;top:20px;width:58%;transform:rotate(-3deg)}.cc-preview-shot-side{right:2%;bottom:0;width:37%;transform:rotate(4deg);border-width:5px}
+@media(max-width:820px){.cc-resource-preview{grid-template-columns:1fr;gap:28px;margin-top:48px;padding:24px}.cc-resource-preview-shots{min-height:300px}.cc-preview-shot-main{width:61%}.cc-preview-shot-side{width:38%}}
+@media(max-width:560px){.cc-resource-preview-shots{min-height:250px}.cc-preview-shot{border-radius:20px}.cc-preview-shot-main{top:8px}.cc-preview-shot-side{bottom:0}}
